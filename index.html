@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tariro Clever Magadza | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+min-height:100vh;
+background:radial-gradient(circle at top right, rgba(56,189,248,.14), transparent 25%), radial-gradient(circle at 20% 0, rgba(16,185,129,.12), transparent 15%), #0F172A;
+color:#e2e8f0;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(15,23,42,.96);
+backdrop-filter:blur(12px);
+padding:20px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:#38BDF8;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#38BDF8;
+}
+
+.hero{
+position:relative;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 10%;
+gap:60px;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 20% 40%, rgba(56,189,248,.08), transparent 22%);
+pointer-events:none;
+}
+
+.hero-text{
+position:relative;
+flex:1;
+max-width:580px;
+}
+
+.hero-text h1{
+font-size:60px;
+line-height:1.1;
+margin-bottom:15px;
+}
+
+.hero-text span{
+color:#38BDF8;
+}
+
+.hero-text p{
+font-size:18px;
+color:#cbd5e1;
+margin-bottom:30px;
+}
+
+.hero-badges{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:30px;
+}
+
+.badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:10px 16px;
+background:rgba(56,189,248,.12);
+color:#cbd5e1;
+border:1px solid rgba(56,189,248,.2);
+border-radius:999px;
+font-size:14px;
+}
+
+.btn{
+display:inline-block;
+padding:12px 25px;
+background:#38BDF8;
+color:white;
+text-decoration:none;
+border-radius:999px;
+margin-right:10px;
+transition:.3s ease, transform .3s ease, box-shadow .3s ease;
+box-shadow:0 18px 40px rgba(56,189,248,.18);
+}
+
+.btn:hover{
+transform:translateY(-4px);
+background:#22d3ee;
+box-shadow:0 22px 50px rgba(56,189,248,.25);
+}
+
+.hero-image{
+position:relative;
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.picture-placeholder{
+width:350px;
+height:350px;
+border:4px dashed #38BDF8;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#94a3b8;
+font-size:18px;
+}
+
+.profile-image{
+width:350px;
+height:350px;
+object-fit:cover;
+border-radius:50%;
+border:4px solid rgba(56,189,248,.45);
+box-shadow:0 28px 85px rgba(15,23,42,.35);
+transition:transform .4s ease, box-shadow .4s ease;
+}
+
+.profile-image:hover{
+transform:translateY(-6px) scale(1.01);
+box-shadow:0 34px 100px rgba(56,189,248,.25);
+}
+
+section{
+padding:100px 10%;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:40px;
+color:#38BDF8;
+position:relative;
+display:inline-block;
+}
+
+.section-title::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-12px;
+width:70px;
+height:4px;
+border-radius:999px;
+background:#38BDF8;
+}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+}
+
+.card{
+background:#1E293B;
+padding:25px;
+border-radius:15px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.skill{
+background:#1E293B;
+padding:20px;
+border-radius:12px;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.project{
+position:relative;
+background:#1E293B;
+padding:25px;
+border-radius:15px;
+transition:.3s ease, transform .3s ease;
+}
+
+.project::before{
+content:"";
+position:absolute;
+left:0;
+top:0;
+width:4px;
+height:100%;
+border-radius:0 6px 6px 0;
+background:linear-gradient(180deg,#38bdf8,#22d3ee);
+}
+
+.project:hover{
+transform:translateY(-10px);
+}
+
+.project h3{
+margin-bottom:10px;
+color:#38BDF8;
+}
+
+.timeline{
+border-left:3px solid #38BDF8;
+padding-left:30px;
+}
+
+.timeline-item{
+margin-bottom:40px;
+}
+
+.timeline-item h3{
+color:#38BDF8;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.stat{
+background:linear-gradient(180deg, #1F2937 0%, #111827 100%);
+padding:30px;
+border-radius:15px;
+border:1px solid rgba(56,189,248,.12);
+}
+
+.stat h2{
+font-size:40px;
+color:#38BDF8;
+}
+
+.contact{
+text-align:center;
+}
+
+.contact p a{
+color:#38BDF8;
+text-decoration:none;
+}
+
+.contact p a:hover{
+text-decoration:underline;
+}
+
+footer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+padding:30px;
+background:#020617;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column-reverse;
+text-align:center;
+padding-top:120px;
+}
+
+.hero-text h1{
+font-size:42px;
+}
+
+.hero-badges{
+justify-content:center;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.picture-placeholder,
+.profile-image{
+width:280px;
+height:280px;
+}
+
+nav{
+padding:15px 5%;
+}
+
+nav ul{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+margin-top:12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Taryrol.dev</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+Tariro Clever <span>Magadza</span>
+</h1>
+
+<p>
+Resident Innovator • Full-Stack Developer • Blockchain Enthusiast • AI Solutions Builder
+</p>
+
+<p>
+Building technology that solves real-world challenges through AI, Blockchain, Software Engineering and Digital Identity Systems.
+</p>
+
+<div class="hero-badges">
+<span class="badge">AI + Blockchain focus</span>
+<span class="badge">Impact-driven solutions</span>
+<span class="badge">Fast, reliable delivery</span>
+</div>
+
+<a href="#projects" class="btn">View Projects</a>
+<a href="#contact" class="btn">Contact Me</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="image.png" alt="Tariro Clever Magadza" class="profile-image">
+
+</div>
+
+</section>
+
+<section>
+
+<div class="stats">
+
+<div class="stat">
+<h2>8+</h2>
+<p>Projects</p>
+</div>
+
+<div class="stat">
+<h2>5+</h2>
+<p>Languages</p>
+</div>
+
+<div class="stat">
+<h2>2+</h2>
+<p>Years Experience</p>
+</div>
+
+<div class="stat">
+<h2>1</h2>
+<p>ZITF Presentation</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about">
+
+<div class="card">
+
+<p>
+
+I am a Computer Science student at Midlands State University and a Resident Innovator at the MSU Innovation Hub.
+
+My passion lies in creating impactful technology solutions that address real Zimbabwean challenges. My work spans blockchain-based digital identity systems, AI-powered translation platforms, authentication technologies, and full-stack web applications.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Current Focus</h3>
+
+<br>
+
+<ul>
+
+<li>Blockchain Identity Systems</li>
+<li>Digital Certificate Verification</li>
+<li>AI Language Technologies</li>
+<li>Authentication Platforms</li>
+<li>Full-Stack Development</li>
+<li>National Digital Identity Infrastructure</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill">
+<h3>Programming</h3>
+<p>Python, Java, JavaScript, SQL, HTML, CSS</p>
+</div>
+
+<div class="skill">
+<h3>Frontend</h3>
+<p>React, React Native, Vite, Responsive Design</p>
+</div>
+
+<div class="skill">
+<h3>Backend</h3>
+<p>Django, Node.js, Express.js, REST APIs</p>
+</div>
+
+<div class="skill">
+<h3>Databases</h3>
+<p>MySQL, PostgreSQL, SQLite</p>
+</div>
+
+<div class="skill">
+<h3>Blockchain</h3>
+<p>Identity Verification Systems, Certificate Authentication</p>
+</div>
+
+<div class="skill">
+<h3>AI & NLP</h3>
+<p>Speech Recognition, Translation Systems, NLP</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="section-title">Featured Projects</h2>
+
+<div class="projects">
+
+<div class="project">
+<h3>Authis</h3>
+<p>
+Authentication and identity verification platform designed for secure credential management.
+</p>
+</div>
+
+<div class="project">
+<h3>NSDI Digital Identity Platform</h3>
+<p>
+Blockchain-anchored national digital identity infrastructure showcased at ZITF 2026.
+</p>
+</div>
+
+<div class="project">
+<h3>Voice Bridge</h3>
+<p>
+AI-powered voice translation platform supporting multilingual communication.
+</p>
+</div>
+
+<div class="project">
+<h3>Campus Cart</h3>
+<p>
+University marketplace featuring vendor dashboards, AI recommendations and e-commerce tools.
+</p>
+</div>
+
+<div class="project">
+<h3>Blockchain Certificate Verification System</h3>
+<p>
+Research project focused on secure verification of academic and personal certificates.
+</p>
+</div>
+
+<div class="project">
+<h3>School Fees Management System</h3>
+<p>
+Desktop solution developed for educational financial management.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Resident Innovator</h3>
+<p>MSU Innovation Hub | 2025 - Present</p>
+<p>
+Lead Developer on Authis and contributor to the NSDI Digital Identity Platform.
+Presented blockchain solutions at ZITF 2026.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>BSc Computer Science</h3>
+<p>Midlands State University | 2024 - Present</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2 class="section-title">Contact Me</h2>
+
+<p>Email: <a href="mailto:mtariroc@gmail.com">mtariroc@gmail.com</a></p>
+
+<p>Phone: <a href="tel:+263785027052">+263 78 502 7052</a></p>
+
+<p>Gweru, Zimbabwe</p>
+
+<p>Let's connect and build the next big solution.</p>
+
+<br>
+
+<a href="https://www.linkedin.com/in/tariro-c-magadza-3a0723305" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a href="https://github.com/Tariro-dev" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+</section>
+
+<footer>
+
+<p>Built Technology • Designed for growth</p>
+<p>© 2026 Tariro Clever Magadza</p>
+
+</footer>
+
+</body>
+</html>
